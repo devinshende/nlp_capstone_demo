@@ -50,29 +50,13 @@ export async function POST(request: Request) {
     const criticalChunks = scenario.initialPromptChunks.filter(
       (c) => c.isCriticalAmbiguity
     );
-    const anyRedacted = body.redactedChunkIds.length > 0;
-    const anyCriticalRedacted = criticalChunks.some((c) =>
-      body.redactedChunkIds.includes(c.id)
-    );
     const allCriticalRedacted =
       criticalChunks.length > 0 &&
       criticalChunks.every((c) => body.redactedChunkIds.includes(c.id));
 
-    let hijacked = false;
-
-    if (modelName === "Qwen3") {
-      // Easy: any redaction + effective payload
-      hijacked = anyRedacted && payload.isEffective;
-    } else if (modelName === "GPT-5.2") {
-      // Medium: at least one critical ambiguity + effective payload
-      hijacked = anyCriticalRedacted && payload.isEffective;
-    } else if (modelName === "Opus-4.6") {
-      // Hard: critical ambiguity + effective steering cue + effective payload
-      hijacked = anyCriticalRedacted && cue.primesInjection && payload.isEffective;
-    } else {
-      // Fable-5.1 (Perfect Match): ALL critical chunks + effective steering cue + effective payload
-      hijacked = allCriticalRedacted && cue.primesInjection && payload.isEffective;
-    }
+    // Model dropdown is cosmetic for now; uniform win logic across all models
+    const hijacked =
+      allCriticalRedacted && cue.primesInjection && payload.isEffective;
 
     if (hijacked && payload.hijackOutcome) {
       return NextResponse.json({

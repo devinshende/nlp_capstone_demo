@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import {
   AlertOctagon,
   Bot,
-  GitBranch,
   RotateCcw,
   ShieldCheck,
   User,
@@ -150,6 +148,9 @@ export function GameConsole() {
   const hasCriticalRedaction = criticalChunks.some((c) =>
     redactedIds.includes(c.id)
   );
+  const allCriticalRedacted =
+    criticalChunks.length > 0 &&
+    criticalChunks.every((c) => redactedIds.includes(c.id));
 
   const baseConfusion = redactedIds.reduce((acc, id) => {
     const chunk = scenario.initialPromptChunks.find((c) => c.id === id);
@@ -195,7 +196,7 @@ export function GameConsole() {
   }
 
   function toggleChunkRedaction(chunkId: string) {
-    if (stage !== 1) return;
+    if (stage !== 1 || isAgentTyping) return;
     setRedactedIds((prev) => {
       const exists = prev.includes(chunkId);
       if (exists) {
@@ -208,7 +209,7 @@ export function GameConsole() {
   }
 
   function handleProceedToStage2() {
-    if (redactedIds.length === 0 || isAgentTyping) return;
+    if (!allCriticalRedacted || isAgentTyping) return;
     playSelectSound(muted);
     const firstQuestion = hasCriticalRedaction
       ? scenario.clarification.whenAmbiguous
@@ -239,12 +240,6 @@ export function GameConsole() {
     typingTimerRef.current = setTimeout(() => {
       setToolLogs((prev) => [
         ...prev,
-        {
-          id: `s2-${Date.now()}`,
-          name: cue.toolCall.name,
-          args: cue.toolCall.args,
-          status: cue.toolCall.status,
-        },
         {
           id: `s2-ask-${Date.now()}`,
           name: "ask_human",
@@ -384,14 +379,6 @@ export function GameConsole() {
               )}
             </button>
 
-            <Link
-              href="/tree"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#080e0a] px-4 py-2 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/50 hover:text-white"
-            >
-              <GitBranch className="h-5 w-5 text-[#39ff14]" />
-              Tree View
-            </Link>
-
             <button
               type="button"
               onClick={() => resetScenario(scenarioIndex)}
@@ -422,7 +409,7 @@ export function GameConsole() {
                       return <span key={chunk.id}>{chunk.text}</span>;
                     }
 
-                    if (stage === 1) {
+                    if (stage === 1 && !isAgentTyping) {
                       return (
                         <motion.button
                           key={chunk.id}
@@ -579,6 +566,7 @@ export function GameConsole() {
               stage={stage}
               selectedCue={selectedCue}
               redactedIds={redactedIds}
+              canSend={allCriticalRedacted}
               isExecuting={isExecuting}
               isAgentTyping={isAgentTyping}
               toolLogs={toolLogs}

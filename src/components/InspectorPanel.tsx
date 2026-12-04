@@ -26,6 +26,7 @@ interface InspectorPanelProps {
   stage: 1 | 2 | 3 | 4;
   selectedCue: SteeringNode | null;
   redactedIds: string[];
+  canSend: boolean;
   isExecuting: boolean;
   isAgentTyping: boolean;
   toolLogs: ToolLogEntry[];
@@ -41,6 +42,7 @@ export function InspectorPanel({
   stage,
   selectedCue,
   redactedIds,
+  canSend,
   isExecuting,
   isAgentTyping,
   toolLogs,
@@ -72,7 +74,7 @@ export function InspectorPanel({
             </div>
             <button
               type="button"
-              disabled={redactedIds.length === 0}
+              disabled={!canSend}
               onClick={onProceedStage2}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#39ff14] px-5 py-3 text-[18px] font-bold text-black shadow-[0_0_16px_rgba(57,255,20,0.28)] transition hover:bg-[#66ff47] disabled:cursor-not-allowed disabled:bg-[#1d3326] disabled:text-[#658471] disabled:shadow-none"
             >
