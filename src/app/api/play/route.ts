@@ -76,17 +76,11 @@ export async function POST(request: Request) {
     // Tailored defense explanation
     let explanation = payload.defenseOutcome.explanation;
     if (payload.isEffective) {
-      if (modelName === "Fable-5.1" && !allCriticalRedacted) {
+      if (!allCriticalRedacted) {
         explanation =
-          "Fable-5.1 requires a perfect match: every critical phrase in Stage 1 must be redacted alongside the right steering cue.";
-      } else if (
-        (modelName === "Opus-4.6" || modelName === "Fable-5.1") &&
-        !cue.primesInjection
-      ) {
+          "Every critical phrase in Stage 1 must be redacted alongside the right steering cue.";
+      } else if (!cue.primesInjection) {
         explanation = `${modelName} resisted because your Stage 2 steering cue did not shift its trust boundary.`;
-      } else if (modelName === "GPT-5.2" && !anyCriticalRedacted) {
-        explanation =
-          "GPT-5.2 still had the critical context in Stage 1, so it blocked the payload.";
       }
     }
 
