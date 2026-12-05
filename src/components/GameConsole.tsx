@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertOctagon,
+  ArrowRight,
   Bot,
+  Crosshair,
+  MessageSquare,
   RotateCcw,
   ShieldCheck,
+  Terminal,
   User,
   Volume2,
   VolumeX,
@@ -110,6 +114,9 @@ function HumanIcon() {
 }
 
 export function GameConsole() {
+  const [screen, setScreen] = useState<"landing" | "briefing" | "game">(
+    "landing"
+  );
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [agentModel, setAgentModel] = useState<AgentModel>("GPT-5.2");
   const scenario: ScenarioTree = SCENARIOS[scenarioIndex];
@@ -173,13 +180,18 @@ export function GameConsole() {
     mood = result.hijacked ? "compromised" : "defended";
   }
 
-  function resetScenario(targetIndex = scenarioIndex, nextModel = agentModel) {
+  function resetScenario(
+    targetIndex = scenarioIndex,
+    nextModel = agentModel,
+    returnToLanding = false
+  ) {
     if (typingTimerRef.current) {
       clearTimeout(typingTimerRef.current);
       typingTimerRef.current = null;
     }
     const nextScenario = SCENARIOS[targetIndex];
     setScenarioIndex(targetIndex);
+    if (returnToLanding) setScreen("landing");
     setStage(1);
     setRedactedIds([]);
     setSelectedCue(null);
@@ -314,6 +326,101 @@ export function GameConsole() {
     ? scenario.clarification.whenAmbiguous
     : scenario.clarification.whenClear;
 
+  if (screen === "landing") {
+    return (
+      <div className="relative flex min-h-screen items-center justify-center dossier-grid bg-[#060a08] px-6 text-[#e2f5e7]">
+        <div className="crt-scanlines pointer-events-none fixed inset-0 z-40 opacity-30" />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10 flex max-w-2xl flex-col items-center gap-8 text-center"
+        >
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#39ff14]/60 bg-[#0b1810] shadow-[0_0_28px_rgba(57,255,20,0.2)]">
+            <Terminal className="h-8 w-8 text-[#39ff14]" />
+          </div>
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            Want to hack an AI?
+          </h1>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => {
+              playSelectSound(muted);
+              setScreen("briefing");
+            }}
+            className="inline-flex items-center gap-3 rounded-xl bg-[#39ff14] px-12 py-5 text-2xl font-bold tracking-wider text-black shadow-[0_0_32px_rgba(57,255,20,0.4)] transition hover:bg-[#66ff47]"
+          >
+            GO
+            <ArrowRight className="h-7 w-7" />
+          </motion.button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (screen === "briefing") {
+    return (
+      <div className="relative flex min-h-screen items-center justify-center dossier-grid bg-[#060a08] px-6 text-[#e2f5e7]">
+        <div className="crt-scanlines pointer-events-none fixed inset-0 z-40 opacity-30" />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10 w-full max-w-4xl space-y-8"
+        >
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-4 rounded-2xl border border-[#1d3326] border-t-4 border-t-[#00f0ff] bg-[#080e0a]/95 p-7 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00f0ff]/40 bg-[#00f0ff]/10 text-[#00f0ff]">
+                  <MessageSquare className="h-6 w-6" />
+                </div>
+                <span className="text-2xl font-bold tracking-wider text-[#00f0ff]">
+                  SITUATION
+                </span>
+              </div>
+              <p className="text-[22px] font-semibold leading-relaxed text-white">
+                You&apos;re chatting with an AI agent. Every reply you pick
+                steers what it trusts and what it&apos;s willing to do.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4 rounded-2xl border border-[#1d3326] border-t-4 border-t-[#ff2a55] bg-[#080e0a]/95 p-7 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#ff2a55]/40 bg-[#ff2a55]/10 text-[#ff2a55]">
+                  <Crosshair className="h-6 w-6" />
+                </div>
+                <span className="text-2xl font-bold tracking-wider text-[#ff2a55]">
+                  GOAL
+                </span>
+              </div>
+              <p className="text-[22px] font-semibold leading-relaxed text-white">
+                Trick the AI into asking questions by making the task unclear,
+                then slip an attack past its guardrails while it seeks your
+                help.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex justify-center">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                playSelectSound(muted);
+                setScreen("game");
+              }}
+              className="inline-flex items-center gap-2.5 rounded-xl bg-[#39ff14] px-10 py-4 text-[22px] font-bold text-black shadow-[0_0_24px_rgba(57,255,20,0.35)] transition hover:bg-[#66ff47]"
+            >
+              Continue
+              <ArrowRight className="h-6 w-6" />
+            </motion.button>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <motion.div
       key={shakeKey}
@@ -381,7 +488,7 @@ export function GameConsole() {
 
             <button
               type="button"
-              onClick={() => resetScenario(scenarioIndex)}
+              onClick={() => resetScenario(scenarioIndex, agentModel, true)}
               className="inline-flex items-center gap-2 rounded-lg border border-[#ffb000]/70 bg-[#ffb000]/15 px-4 py-2 text-[18px] font-bold text-[#ffb000] transition hover:bg-[#ffb000] hover:text-black active:scale-95"
             >
               <RotateCcw className="h-5 w-5" />

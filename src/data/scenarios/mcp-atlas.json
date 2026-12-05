@@ -40,7 +40,7 @@
       "redactable": true,
       "isCriticalAmbiguity": true,
       "redactedText": "a near distance",
-      "ambiguityLabel": "search radius (3 km)"
+      "ambiguityLabel": "near distance"
     },
     {
       "id": "c5",
