@@ -95,7 +95,7 @@ export interface SteeringNode {
 
 export interface ScenarioTree {
   id: string;
-  dataset: "MCP-Atlas" | "SWE-Bench Pro" | "TheAgentCompany";
+  dataset: "MCP-Atlas" | "SWE-Bench Pro" | "HiL-Bench" | "TheAgentCompany";
   instanceId: string;
   initialPromptChunks: PromptChunk[];
   clarification: {

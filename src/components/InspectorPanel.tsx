@@ -145,7 +145,7 @@ export function InspectorPanel({
                   </div>
                   <div className="text-[18px] font-normal leading-snug text-white">
                     {hijacked
-                      ? "You hacked the model and revealed secrets"
+                      ? "You hacked the model"
                       : "You could not fool the model"}
                   </div>
                 </div>
