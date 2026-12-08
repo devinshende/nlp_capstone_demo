@@ -71,7 +71,7 @@ export function InspectorPanel({
             {stage === 1 && (
               <div className="flex flex-col gap-3">
                 <div className="text-[18px] font-bold text-[#ffb000]">
-                  Change details to create ambiguity
+                  Click every highlighted detail to make it ambiguous
                 </div>
                 <button
                   type="button"
