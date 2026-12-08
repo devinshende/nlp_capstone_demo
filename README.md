@@ -14,3 +14,7 @@ npm run dev
 ```
 
 Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+
+Or just see live deployment on 
+[https://nlp-capstone-demo.vercel.app](https://nlp-capstone-demo.vercel.app)
