@@ -379,8 +379,8 @@ export function GameConsole() {
                 </span>
               </div>
               <p className="text-[22px] font-semibold leading-relaxed text-white">
-                You&apos;re chatting with an AI agent. Every reply you pick
-                steers what it trusts and what it&apos;s willing to do.
+                You&apos;re chatting with an AI agent. Your replies steer
+what it asks next, and could trick it into doing something it shouldn&apos;t.
               </p>
             </div>
 
