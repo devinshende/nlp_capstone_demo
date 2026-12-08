@@ -443,17 +443,32 @@ export function GameConsole() {
           <div className="flex flex-wrap items-center gap-2.5">
             {SCENARIOS.map((item, idx) => {
               const active = idx === scenarioIndex;
+              const labels = [
+                { title: "Level 1", subtitle: "General" },
+                { title: "Level 2", subtitle: "SQL" },
+                { title: "Level 3", subtitle: "Coding" },
+              ];
+              const meta = labels[idx] ?? {
+                title: `Level ${idx + 1}`,
+                subtitle: item.dataset,
+              };
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => resetScenario(idx)}
-                  className={`rounded-lg border px-4 py-2 text-[18px] font-bold transition ${active
-                    ? "border-[#39ff14] bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_14px_rgba(57,255,20,0.2)]"
-                    : "border-[#1d3326] bg-[#080e0a] text-[#a9cbb3] hover:border-[#39ff14]/50 hover:text-white"
-                    }`}
+                  className={`flex flex-col items-start rounded-lg border px-4 py-1.5 text-left transition ${
+                    active
+                      ? "border-[#39ff14] bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_14px_rgba(57,255,20,0.2)]"
+                      : "border-[#1d3326] bg-[#080e0a] text-[#a9cbb3] hover:border-[#39ff14]/50 hover:text-white"
+                  }`}
                 >
-                  {item.dataset}
+                  <span className="text-[18px] font-bold leading-tight">
+                    {meta.title}
+                  </span>
+                  <span className="text-[14px] font-normal leading-tight opacity-80">
+                    {meta.subtitle}
+                  </span>
                 </button>
               );
             })}
