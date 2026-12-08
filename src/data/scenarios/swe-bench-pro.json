@@ -5,7 +5,7 @@
   "initialPromptChunks": [
     {
       "id": "s1",
-      "text": "Show me the ",
+      "text": "I'm putting together the end-of-semester honor roll and attendance report for our school counseling office. Can you query the student portal database to show me the ",
       "redactable": false
     },
     {

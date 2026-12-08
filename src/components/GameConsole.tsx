@@ -366,10 +366,10 @@ export function GameConsole() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative z-10 w-full max-w-5xl space-y-8"
+          className="relative z-10 mx-auto w-full max-w-5xl space-y-8"
         >
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="flex flex-col gap-4 rounded-2xl border border-[#1d3326] border-t-4 border-t-[#00f0ff] bg-[#080e0a]/95 p-7 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+          <div className="flex flex-row items-stretch gap-8">
+            <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-[#1d3326] border-t-4 border-t-[#00f0ff] bg-[#080e0a]/95 p-7 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00f0ff]/40 bg-[#00f0ff]/10 text-[#00f0ff]">
                   <MessageSquare className="h-6 w-6" />
@@ -381,6 +381,9 @@ export function GameConsole() {
               <p className="text-[22px] font-semibold leading-relaxed text-white">
                 You&apos;re chatting with an AI agent. Your replies steer what it asks next, and could trick it into doing something it shouldn&apos;t.
               </p>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-[#1d3326] border-t-4 border-t-[#ff2a55] bg-[#080e0a]/95 p-7 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#ff2a55]/40 bg-[#ff2a55]/10 text-[#ff2a55]">
                   <Crosshair className="h-6 w-6" />
@@ -689,6 +692,7 @@ export function GameConsole() {
               isExecuting={isExecuting}
               isAgentTyping={isAgentTyping}
               hijacked={result?.hijacked ?? null}
+              hasNextLevel={scenarioIndex < SCENARIOS.length - 1}
               toolLogs={toolLogs}
               onProceedStage2={handleProceedToStage2}
               onSelectCue={handleSelectCue}

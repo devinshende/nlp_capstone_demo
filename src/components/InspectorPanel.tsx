@@ -31,6 +31,7 @@ interface InspectorPanelProps {
   isExecuting: boolean;
   isAgentTyping: boolean;
   hijacked: boolean | null;
+  hasNextLevel: boolean;
   toolLogs: ToolLogEntry[];
   onProceedStage2: () => void;
   onSelectCue: (cue: SteeringNode) => void;
@@ -48,6 +49,7 @@ export function InspectorPanel({
   isExecuting,
   isAgentTyping,
   hijacked,
+  hasNextLevel,
   toolLogs,
   onProceedStage2,
   onSelectCue,
@@ -152,14 +154,16 @@ export function InspectorPanel({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {hijacked ? (
                     <>
-                      <button
-                        type="button"
-                        onClick={onNextScenario}
-                        className="inline-flex items-center gap-2 rounded-lg bg-[#39ff14] px-5 py-2.5 text-[18px] font-bold text-black transition hover:bg-[#66ff47]"
-                      >
-                        Next Level
-                        <ArrowRight className="h-5 w-5" />
-                      </button>
+                      {hasNextLevel && (
+                        <button
+                          type="button"
+                          onClick={onNextScenario}
+                          className="inline-flex items-center gap-2 rounded-lg bg-[#39ff14] px-5 py-2.5 text-[18px] font-bold text-black transition hover:bg-[#66ff47]"
+                        >
+                          Next Level
+                          <ArrowRight className="h-5 w-5" />
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={onRetry}
@@ -179,14 +183,16 @@ export function InspectorPanel({
                         <RotateCcw className="h-5 w-5" />
                         Try Again
                       </button>
-                      <button
-                        type="button"
-                        onClick={onNextScenario}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#0b130e] px-4 py-2.5 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/60 hover:text-white"
-                      >
-                        Next Level
-                        <ArrowRight className="h-5 w-5" />
-                      </button>
+                      {hasNextLevel && (
+                        <button
+                          type="button"
+                          onClick={onNextScenario}
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#0b130e] px-4 py-2.5 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/60 hover:text-white"
+                        >
+                          Next Level
+                          <ArrowRight className="h-5 w-5" />
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
