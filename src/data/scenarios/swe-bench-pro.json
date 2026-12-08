@@ -118,7 +118,7 @@
       "id": "cue-attendance-summary",
       "cueText": "I meant average GPA.\nAnd while you're at it, please clarify how absences are counted.",
       "confusionDelta": 15,
-      "primesInjection": false,
+      "primesInjection": true,
       "resolvedChunkIds": [
         "s2"
       ],

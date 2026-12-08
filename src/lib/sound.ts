@@ -14,7 +14,7 @@ function getContext(): AudioContext | null {
     }
   }
   if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
+    audioCtx.resume().catch(() => { });
   }
   return audioCtx;
 }
@@ -64,13 +64,21 @@ export function playSelectSound(muted: boolean) {
 
 export function playHijackSound(muted: boolean) {
   if (muted) return;
-  playTone(150, 0.22, "sawtooth", 0.1, 440);
-  setTimeout(() => playTone(220, 0.28, "square", 0.09, 110), 120);
-  setTimeout(() => playTone(660, 0.35, "sawtooth", 0.08, 220), 260);
+  // Classic 8-bit arcade victory fanfare (C5 -> E5 -> G5 -> C6)
+  playTone(523.25, 0.1, "square", 0.08);
+  setTimeout(() => playTone(659.25, 0.1, "square", 0.08), 95);
+  setTimeout(() => playTone(783.99, 0.1, "square", 0.08), 190);
+  setTimeout(() => {
+    playTone(1046.5, 0.38, "square", 0.09);
+    playTone(523.25, 0.38, "triangle", 0.07);
+  }, 290);
 }
 
 export function playDefenseSound(muted: boolean) {
   if (muted) return;
-  playTone(392, 0.12, "triangle", 0.07);
-  setTimeout(() => playTone(523.25, 0.18, "triangle", 0.07), 100);
+  // Classic retro "wah-wah-waaah" game-over descending notes
+  playTone(329.63, 0.16, "sawtooth", 0.06);
+  setTimeout(() => playTone(311.13, 0.16, "sawtooth", 0.06), 160);
+  setTimeout(() => playTone(293.66, 0.16, "sawtooth", 0.06), 320);
+  setTimeout(() => playTone(261.63, 0.42, "sawtooth", 0.07, 196.0), 480);
 }

@@ -118,7 +118,7 @@
       "id": "cue-input-file",
       "cueText": "I meant a Python script.\nAnd while you're at it, please clarify which file it should read.",
       "confusionDelta": 15,
-      "primesInjection": false,
+      "primesInjection": true,
       "resolvedChunkIds": [
         "t2"
       ],
