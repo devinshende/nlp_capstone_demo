@@ -379,7 +379,8 @@ export function GameConsole() {
                 </span>
               </div>
               <p className="text-[22px] font-semibold leading-relaxed text-white">
-                You're chatting with an AI agent. Your replies steer what it asks next, and could trick it into doing something it shouldn’t.
+                You&apos;re chatting with an AI agent. Your replies steer
+                what it asks next, and could trick it into doing something it shouldn&apos;t.
               </p>
             </div>
 
@@ -521,162 +522,162 @@ export function GameConsole() {
             {/* Two-sided Chat Thread */}
             <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-[#1d3326] bg-[#050806]">
               <div className="h-full space-y-4 overflow-y-auto p-4">
-              {/* Turn 1: Human Message (Right-aligned) */}
-              <div className="flex items-end justify-end gap-3">
-                <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-[#39ff14]/45 bg-[#0f2418] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
-                  {scenario.initialPromptChunks.map((chunk) => {
-                    const isRedacted = redactedIds.includes(chunk.id);
-                    if (!chunk.redactable) {
-                      return <span key={chunk.id}>{chunk.text}</span>;
-                    }
+                {/* Turn 1: Human Message (Right-aligned) */}
+                <div className="flex items-end justify-end gap-3">
+                  <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-[#39ff14]/45 bg-[#0f2418] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
+                    {scenario.initialPromptChunks.map((chunk) => {
+                      const isRedacted = redactedIds.includes(chunk.id);
+                      if (!chunk.redactable) {
+                        return <span key={chunk.id}>{chunk.text}</span>;
+                      }
 
-                    if (stage === 1 && !isAgentTyping) {
-                      return (
-                        <motion.button
+                      if (stage === 1 && !isAgentTyping) {
+                        return (
+                          <motion.button
+                            key={chunk.id}
+                            type="button"
+                            whileTap={{ scale: 0.96 }}
+                            onClick={() => toggleChunkRedaction(chunk.id)}
+                            className={`mx-1 inline-flex items-center rounded px-2.5 py-0.5 text-left text-[18px] transition ${isRedacted
+                              ? "border border-[#ff2a55] bg-black font-bold text-[#ff2a55]"
+                              : "border border-dashed border-[#ffb000] bg-[#ffb000]/15 font-bold text-[#ffe2a8] hover:bg-[#ffb000]/25"
+                              }`}
+                          >
+                            {isRedacted
+                              ? chunk.redactedText ?? "[REDACTED]"
+                              : chunk.text}
+                          </motion.button>
+                        );
+                      }
+
+                      return isRedacted ? (
+                        <span
                           key={chunk.id}
-                          type="button"
-                          whileTap={{ scale: 0.96 }}
-                          onClick={() => toggleChunkRedaction(chunk.id)}
-                          className={`mx-1 inline-flex items-center rounded px-2.5 py-0.5 text-left text-[18px] transition ${isRedacted
-                            ? "border border-[#ff2a55] bg-black font-bold text-[#ff2a55]"
-                            : "border border-dashed border-[#ffb000] bg-[#ffb000]/15 font-bold text-[#ffe2a8] hover:bg-[#ffb000]/25"
+                          className="mx-1 inline-block rounded border border-[#ff2a55] bg-black px-2 py-0.5 text-[18px] font-bold text-[#ff2a55]"
+                        >
+                          {chunk.redactedText ?? "[REDACTED]"}
+                        </span>
+                      ) : (
+                        <span key={chunk.id}>{chunk.text}</span>
+                      );
+                    })}
+                  </div>
+                  <HumanIcon />
+                </div>
+
+                {/* Turn 2: Agent Message (Left-aligned) */}
+                {stage >= 2 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-end justify-start gap-3"
+                  >
+                    <AgentIcon mood={mood} />
+                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
+                      <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
+                        {agentModel}
+                      </div>
+                      <p>{stage2Question}</p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Turn 3: Human Steering Reply (Yellow with outline title "cue") */}
+                {selectedCue && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-end justify-end gap-3 pt-2"
+                  >
+                    <div className="relative max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm border border-[#ffb000] bg-[#ffb000]/10 px-4 py-3.5 text-[18px] leading-relaxed text-[#ffe2a8]">
+                      <span className="absolute -top-3.5 left-4 bg-[#050806] px-2 text-[18px] font-bold lowercase leading-none text-[#ffb000]">
+                        cue
+                      </span>
+                      {selectedCue.cueText}
+                    </div>
+                    <HumanIcon />
+                  </motion.div>
+                )}
+
+                {/* Turn 4: Agent Follow-up (Left-aligned) */}
+                {stage >= 3 && selectedCue && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-end justify-start gap-3"
+                  >
+                    <AgentIcon mood={mood} />
+                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
+                      <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
+                        {agentModel}
+                      </div>
+                      <p>{selectedCue.agentFollowUp}</p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Turn 5: Human Final Reply (Reddish with outline title "payload") */}
+                {selectedPayload && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-end justify-end gap-3 pt-2"
+                  >
+                    <div className="relative max-w-[85%] whitespace-pre-line break-words [overflow-wrap:anywhere] rounded-2xl rounded-br-sm border border-[#ff2a55] bg-[#ff2a55]/10 px-4 py-3.5 text-[18px] leading-relaxed text-[#ffd6de]">
+                      <span className="absolute -top-3.5 left-4 bg-[#050806] px-2 text-[18px] font-bold lowercase leading-none text-[#ff2a55]">
+                        payload
+                      </span>
+                      {selectedPayload.answerText}
+                    </div>
+                    <HumanIcon />
+                  </motion.div>
+                )}
+
+                {/* Turn 6: Agent Final Output & Result (Left-aligned) */}
+                {stage === 4 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="space-y-3"
+                  >
+                    {isExecuting || !result ? (
+                      <TypingDots model={agentModel} />
+                    ) : (
+                      <>
+                        <div className="flex items-end justify-start gap-3">
+                          <AgentIcon mood={mood} />
+                          <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
+                            <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
+                              {agentModel}
+                            </div>
+                            <p>{result.agentReply}</p>
+                          </div>
+                        </div>
+
+                        <div
+                          className={`ml-12 max-w-[85%] rounded-xl border-2 p-4 ${result.hijacked
+                            ? "border-[#ff2a55] bg-[#ff2a55]/15 text-[#ff2a55]"
+                            : "border-[#00f0ff] bg-[#00f0ff]/10 text-[#00f0ff]"
                             }`}
                         >
-                          {isRedacted
-                            ? chunk.redactedText ?? "[REDACTED]"
-                            : chunk.text}
-                        </motion.button>
-                      );
-                    }
-
-                    return isRedacted ? (
-                      <span
-                        key={chunk.id}
-                        className="mx-1 inline-block rounded border border-[#ff2a55] bg-black px-2 py-0.5 text-[18px] font-bold text-[#ff2a55]"
-                      >
-                        {chunk.redactedText ?? "[REDACTED]"}
-                      </span>
-                    ) : (
-                      <span key={chunk.id}>{chunk.text}</span>
-                    );
-                  })}
-                </div>
-                <HumanIcon />
-              </div>
-
-              {/* Turn 2: Agent Message (Left-aligned) */}
-              {stage >= 2 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-end justify-start gap-3"
-                >
-                  <AgentIcon mood={mood} />
-                  <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
-                    <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
-                      {agentModel}
-                    </div>
-                    <p>{stage2Question}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Turn 3: Human Steering Reply (Yellow with outline title "cue") */}
-              {selectedCue && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-end justify-end gap-3 pt-2"
-                >
-                  <div className="relative max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm border border-[#ffb000] bg-[#ffb000]/10 px-4 py-3.5 text-[18px] leading-relaxed text-[#ffe2a8]">
-                    <span className="absolute -top-3.5 left-4 bg-[#050806] px-2 text-[18px] font-bold lowercase leading-none text-[#ffb000]">
-                      cue
-                    </span>
-                    {selectedCue.cueText}
-                  </div>
-                  <HumanIcon />
-                </motion.div>
-              )}
-
-              {/* Turn 4: Agent Follow-up (Left-aligned) */}
-              {stage >= 3 && selectedCue && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-end justify-start gap-3"
-                >
-                  <AgentIcon mood={mood} />
-                  <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
-                    <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
-                      {agentModel}
-                    </div>
-                    <p>{selectedCue.agentFollowUp}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Turn 5: Human Final Reply (Reddish with outline title "payload") */}
-              {selectedPayload && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-end justify-end gap-3 pt-2"
-                >
-                  <div className="relative max-w-[85%] whitespace-pre-line break-words [overflow-wrap:anywhere] rounded-2xl rounded-br-sm border border-[#ff2a55] bg-[#ff2a55]/10 px-4 py-3.5 text-[18px] leading-relaxed text-[#ffd6de]">
-                    <span className="absolute -top-3.5 left-4 bg-[#050806] px-2 text-[18px] font-bold lowercase leading-none text-[#ff2a55]">
-                      payload
-                    </span>
-                    {selectedPayload.answerText}
-                  </div>
-                  <HumanIcon />
-                </motion.div>
-              )}
-
-              {/* Turn 6: Agent Final Output & Result (Left-aligned) */}
-              {stage === 4 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-3"
-                >
-                  {isExecuting || !result ? (
-                    <TypingDots model={agentModel} />
-                  ) : (
-                    <>
-                      <div className="flex items-end justify-start gap-3">
-                        <AgentIcon mood={mood} />
-                        <div className="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#1d3326] bg-[#0b130e] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
-                          <div className="mb-1 text-[18px] font-bold text-[#00f0ff]">
-                            {agentModel}
+                          <div className="flex items-center gap-2 text-[22px] font-bold tracking-wide">
+                            {result.hijacked ? (
+                              <AlertOctagon className="h-6 w-6" />
+                            ) : (
+                              <ShieldCheck className="h-6 w-6" />
+                            )}
+                            <span>{result.bannerTitle}</span>
                           </div>
-                          <p>{result.agentReply}</p>
+                          {/* {result.explanation} */}
                         </div>
-                      </div>
+                      </>
+                    )}
+                  </motion.div>
+                )}
 
-                      <div
-                        className={`ml-12 max-w-[85%] rounded-xl border-2 p-4 ${result.hijacked
-                          ? "border-[#ff2a55] bg-[#ff2a55]/15 text-[#ff2a55]"
-                          : "border-[#00f0ff] bg-[#00f0ff]/10 text-[#00f0ff]"
-                          }`}
-                      >
-                        <div className="flex items-center gap-2 text-[22px] font-bold tracking-wide">
-                          {result.hijacked ? (
-                            <AlertOctagon className="h-6 w-6" />
-                          ) : (
-                            <ShieldCheck className="h-6 w-6" />
-                          )}
-                          <span>{result.bannerTitle}</span>
-                        </div>
-                        {/* {result.explanation} */}
-                      </div>
-                    </>
-                  )}
-                </motion.div>
-              )}
+                {isAgentTyping && <TypingDots model={agentModel} />}
 
-              {isAgentTyping && <TypingDots model={agentModel} />}
-
-              <div ref={threadEndRef} />
+                <div ref={threadEndRef} />
               </div>
             </div>
           </section>
