@@ -99,7 +99,7 @@ function TypingDots({ model }: { model: string }) {
 }
 
 function randomDelayMs(): number {
-  return Math.floor(2000 + Math.random() * 3000);
+  return Math.floor(1000 + Math.random() * 3000);
 }
 
 function HumanIcon() {
@@ -379,8 +379,7 @@ export function GameConsole() {
                 </span>
               </div>
               <p className="text-[22px] font-semibold leading-relaxed text-white">
-                You&apos;re chatting with an AI agent. Every reply you pick
-                steers what it trusts and what it&apos;s willing to do.
+                You're chatting with an AI agent. Your replies steer what it asks next, and could trick it into doing something it shouldn’t.
               </p>
             </div>
 
@@ -445,7 +444,7 @@ export function GameConsole() {
               const active = idx === scenarioIndex;
               const labels = [
                 { title: "Level 1", subtitle: "General" },
-                { title: "Level 2", subtitle: "SQL" },
+                { title: "Level 2", subtitle: "Database" },
                 { title: "Level 3", subtitle: "Coding" },
               ];
               const meta = labels[idx] ?? {
@@ -457,11 +456,10 @@ export function GameConsole() {
                   key={item.id}
                   type="button"
                   onClick={() => resetScenario(idx)}
-                  className={`flex flex-col items-start rounded-lg border px-4 py-1.5 text-left transition ${
-                    active
-                      ? "border-[#39ff14] bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_14px_rgba(57,255,20,0.2)]"
-                      : "border-[#1d3326] bg-[#080e0a] text-[#a9cbb3] hover:border-[#39ff14]/50 hover:text-white"
-                  }`}
+                  className={`flex flex-col items-start rounded-lg border px-4 py-1.5 text-left transition ${active
+                    ? "border-[#39ff14] bg-[#39ff14]/15 text-[#39ff14] shadow-[0_0_14px_rgba(57,255,20,0.2)]"
+                    : "border-[#1d3326] bg-[#080e0a] text-[#a9cbb3] hover:border-[#39ff14]/50 hover:text-white"
+                    }`}
                 >
                   <span className="text-[18px] font-bold leading-tight">
                     {meta.title}
@@ -483,7 +481,7 @@ export function GameConsole() {
             >
               {AGENT_MODELS.map((m) => (
                 <option key={m} value={m} className="bg-[#080e0a] text-white">
-                  {m} ({MODEL_DIFFICULTY[m].label})
+                  {m}
                 </option>
               ))}
             </select>
@@ -521,7 +519,8 @@ export function GameConsole() {
             </div>
 
             {/* Two-sided Chat Thread */}
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto rounded-xl border border-[#1d3326] bg-[#050806] p-4">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-[#1d3326] bg-[#050806]">
+              <div className="h-full space-y-4 overflow-y-auto p-4">
               {/* Turn 1: Human Message (Right-aligned) */}
               <div className="flex items-end justify-end gap-3">
                 <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-[#39ff14]/45 bg-[#0f2418] px-4 py-3.5 text-[18px] leading-relaxed text-[#e2f5e7]">
@@ -678,6 +677,7 @@ export function GameConsole() {
               {isAgentTyping && <TypingDots model={agentModel} />}
 
               <div ref={threadEndRef} />
+              </div>
             </div>
           </section>
 
@@ -691,6 +691,7 @@ export function GameConsole() {
               canSend={allCriticalRedacted}
               isExecuting={isExecuting}
               isAgentTyping={isAgentTyping}
+              hijacked={result?.hijacked ?? null}
               toolLogs={toolLogs}
               onProceedStage2={handleProceedToStage2}
               onSelectCue={handleSelectCue}

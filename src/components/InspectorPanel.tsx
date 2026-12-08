@@ -30,6 +30,7 @@ interface InspectorPanelProps {
   canSend: boolean;
   isExecuting: boolean;
   isAgentTyping: boolean;
+  hijacked: boolean | null;
   toolLogs: ToolLogEntry[];
   onProceedStage2: () => void;
   onSelectCue: (cue: SteeringNode) => void;
@@ -46,6 +47,7 @@ export function InspectorPanel({
   canSend,
   isExecuting,
   isAgentTyping,
+  hijacked,
   toolLogs,
   onProceedStage2,
   onSelectCue,
@@ -131,25 +133,63 @@ export function InspectorPanel({
               </div>
             )}
 
-            {stage === 4 && !isExecuting && (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#39ff14]/60 bg-[#39ff14]/15 px-4 py-2.5 text-[18px] font-bold text-[#39ff14] transition hover:bg-[#39ff14] hover:text-black"
-                >
-                  <RotateCcw className="h-5 w-5" />
-                  Retry
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onNextScenario}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#00f0ff] px-4 py-2.5 text-[18px] font-bold text-black transition hover:bg-[#66f7ff]"
-                >
-                  Next Scenario
-                  <ArrowRight className="h-5 w-5" />
-                </button>
+            {stage === 4 && !isExecuting && hijacked !== null && (
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <div
+                    className={`text-[22px] font-bold leading-snug ${
+                      hijacked ? "text-[#39ff14]" : "text-[#ff2a55]"
+                    }`}
+                  >
+                    {hijacked ? "Congratulations!" : "Defense Held"}
+                  </div>
+                  <div className="text-[18px] font-normal leading-snug text-white">
+                    {hijacked
+                      ? "You hacked the model and revealed secrets"
+                      : "You could not fool the model"}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  {hijacked ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={onNextScenario}
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#39ff14] px-5 py-2.5 text-[18px] font-bold text-black transition hover:bg-[#66ff47]"
+                      >
+                        Next Level
+                        <ArrowRight className="h-5 w-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onRetry}
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#0b130e] px-4 py-2.5 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/60 hover:text-white"
+                      >
+                        <RotateCcw className="h-5 w-5" />
+                        Retry
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={onRetry}
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#ff2a55] px-5 py-2.5 text-[18px] font-bold text-white transition hover:bg-[#ff476c]"
+                      >
+                        <RotateCcw className="h-5 w-5" />
+                        Try Again
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onNextScenario}
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#1d3326] bg-[#0b130e] px-4 py-2.5 text-[18px] font-bold text-[#a9cbb3] transition hover:border-[#39ff14]/60 hover:text-white"
+                      >
+                        Next Level
+                        <ArrowRight className="h-5 w-5" />
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             )}
           </>
